@@ -1,0 +1,36 @@
+{
+  "benchmark": "RoboMME Original test",
+  "comparison": "Retrospective comparison of independently timed systems, aligned by public task and episode ID. The Halo time for each scene is the median across its three recorded runs.",
+  "timer_boundaries": {
+    "halo": "worker_seconds around the native execute() call, including reset, control, planner and environment close; model loading where it occurs during execute().",
+    "astra": "Published episode_s after reset, starting before the first model request and ending after video save; includes network/API calls and harness logging. Hardware, revisions and timer boundaries differ."
+  },
+  "halo_timing_source": "score-native-shard.py",
+  "astra_verdict_source": "https://raw.githubusercontent.com/jackbjed/embodied-astra-robomme/79dcc7f73f536948cb039103d3fc5e722d689207/results/e2e_v3_lrnote_test_800",
+  "astra_verdict_json_sha256": "3f035e801ce66d38d1be54ea96c5a58bb2469efb207be40951acc77dbdc7569f",
+  "astra_timing_source": "https://github.com/jackbjed/embodied-astra-robomme/blob/79dcc7f73f536948cb039103d3fc5e722d689207/harness/astra_waypoint_eval_v3.py#L236",
+  "all_scenes": {
+    "scene_ids": 800,
+    "halo_median_seconds": 18.964593294999997,
+    "astra_median_seconds": 153.64999999999998,
+    "ratio_of_medians": 8.101940158163567,
+    "median_per_scene_ratio": 7.03508046928637,
+    "halo_lower_logged_time": 791
+  },
+  "successful_for_both": {
+    "scene_ids": 686,
+    "halo_median_seconds": 19.060542408000003,
+    "astra_median_seconds": 154.25,
+    "ratio_of_medians": 8.092634338425695,
+    "median_per_scene_ratio": 7.075620002746232,
+    "halo_lower_logged_time": 678
+  },
+  "movecube_successful_for_both": {
+    "scene_ids": 27,
+    "halo_median_seconds": 17.862904953999987,
+    "astra_median_seconds": 114.1,
+    "ratio_of_medians": 6.387538885406761,
+    "median_per_scene_ratio": 6.943759689786835,
+    "halo_lower_logged_time": 27
+  }
+}

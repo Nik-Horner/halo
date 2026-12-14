@@ -1,0 +1,151 @@
+{
+  "rows_and_pools": {
+    "robotics/01-skills.jsonl": {
+      "rows": 16384,
+      "sha256": "369e9b59d0de29139915039b1a9cd61af1154d039efc86204faa1a991b855eca"
+    },
+    "robotics/02-retention.jsonl": {
+      "rows": 8192,
+      "sha256": "0a9f24d48cf1ed1636f734827eeae337b48a73f5ab3d6ed84f308369de244022"
+    },
+    "robotics/03-feedback.jsonl": {
+      "rows": 3072,
+      "sha256": "9aa213895720ed0757de2da96dc06931ac8d27110823de95a9ecb5987d54c585"
+    },
+    "robotics/04-balanced.jsonl": {
+      "rows": 5120,
+      "sha256": "d70ecad067dd1f5db643adfd232ff99b6dd0f0245876b2a3d8e2281dbbf77256"
+    },
+    "robotics/05-descriptions.jsonl": {
+      "rows": 8192,
+      "sha256": "637a670d164ede6a53fbd6cf93af16c8ce18cf9510c7961c121e29f7a1c467ad"
+    },
+    "robotics/06-ranked.jsonl": {
+      "rows": 8192,
+      "sha256": "1fb53a9334f050be3d5c7f2826562c0302648d09aa557bd9b277ac800d874475"
+    },
+    "earlier/initial.parquet": {
+      "rows": 19090,
+      "sha256": "8bc1ed1fa09549df1b76fe067ccb7691941df07aaa715b3355f27d837686af26"
+    },
+    "earlier/station.jsonl": {
+      "rows": 8000,
+      "sha256": "ec7f316144db6ce308811da06f4b82bd5c95084bddc86c2c326f1465ba62d3b1"
+    },
+    "earlier/halo1.jsonl": {
+      "rows": 1024,
+      "sha256": "8e5e4b8dc8bd5cff7bc12593495c843a6874413788ab3a36b985f2009820c89e"
+    }
+  },
+  "lineage": {
+    "name": "Myna 1",
+    "base": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "adapter_sha256": "5a5b6af60f53031426fac1b6fc8c033e7c28ecd997f71ae85f73ca1d7e6f01f1",
+    "updates": 5632,
+    "training_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "initial_adapter": "8e0cec6e18c6cb7d8ad944e75fc05f052a4f3f29ec3aa3e48d509e084424c4fc",
+    "lineage": [
+      {
+        "stage": "skills",
+        "adapter": "fcac9415d8d41430da861ab4512d577f4a007249af460ccd2487d66241a82982",
+        "selected_step": 2048,
+        "fit": {
+          "arm": "myna1",
+          "rows": 16384,
+          "steps": 2048,
+          "lr": 6e-05,
+          "seed": 42,
+          "target_tokens": 118665,
+          "examples": "369e9b59d0de29139915039b1a9cd61af1154d039efc86204faa1a991b855eca",
+          "initial": "8e0cec6e18c6cb7d8ad944e75fc05f052a4f3f29ec3aa3e48d509e084424c4fc",
+          "loss": "per-example mean assistant cross entropy including EOS"
+        }
+      },
+      {
+        "stage": "retention",
+        "adapter": "de539f1a0e8a929cc8e2cc4ac109b729eeacb0ee2c5a1b965061b1eb4547d4d2",
+        "selected_step": 1024,
+        "fit": {
+          "arm": "myna1",
+          "rows": 8192,
+          "steps": 1024,
+          "lr": 2.5e-05,
+          "seed": 42,
+          "target_tokens": 128280,
+          "examples": "0a9f24d48cf1ed1636f734827eeae337b48a73f5ab3d6ed84f308369de244022",
+          "initial": "fcac9415d8d41430da861ab4512d577f4a007249af460ccd2487d66241a82982",
+          "loss": "per-example mean assistant cross entropy including EOS"
+        }
+      },
+      {
+        "stage": "feedback",
+        "adapter": "5e449a992ce073427ae94c1889f43059fbc7cdf64f19bf4b5c8d02db15208a85",
+        "selected_step": 384,
+        "fit": {
+          "arm": "myna1",
+          "rows": 3072,
+          "steps": 384,
+          "lr": 2.5e-05,
+          "seed": 42,
+          "target_tokens": 22771,
+          "examples": "9aa213895720ed0757de2da96dc06931ac8d27110823de95a9ecb5987d54c585",
+          "initial": "de539f1a0e8a929cc8e2cc4ac109b729eeacb0ee2c5a1b965061b1eb4547d4d2",
+          "loss": "per-example mean assistant cross entropy including EOS"
+        }
+      },
+      {
+        "stage": "balanced",
+        "adapter": "e5ebba201a33251d65cf448a51c9c1868aca71510cba0e7a4d8a8c9fa7cd469e",
+        "selected_step": 640,
+        "fit": {
+          "arm": "myna1",
+          "rows": 5120,
+          "steps": 640,
+          "lr": 1.5e-05,
+          "seed": 42,
+          "target_tokens": 76263,
+          "examples": "d70ecad067dd1f5db643adfd232ff99b6dd0f0245876b2a3d8e2281dbbf77256",
+          "initial": "5e449a992ce073427ae94c1889f43059fbc7cdf64f19bf4b5c8d02db15208a85",
+          "loss": "per-example mean assistant cross entropy including EOS"
+        }
+      },
+      {
+        "stage": "descriptions",
+        "adapter": "908aff64e703b2670792d4a34db5b2f145eee2c742d406c2c72185825432a236",
+        "selected_step": 1024,
+        "fit": {
+          "arm": "myna1",
+          "rows": 8192,
+          "steps": 1024,
+          "lr": 1.5e-05,
+          "seed": 42,
+          "target_tokens": 8192,
+          "examples": "637a670d164ede6a53fbd6cf93af16c8ce18cf9510c7961c121e29f7a1c467ad",
+          "initial": "e5ebba201a33251d65cf448a51c9c1868aca71510cba0e7a4d8a8c9fa7cd469e",
+          "loss": "first action, six-choice cross entropy, q/v LoRA layers 14 to 27"
+        }
+      },
+      {
+        "stage": "ranked",
+        "adapter": "5a5b6af60f53031426fac1b6fc8c033e7c28ecd997f71ae85f73ca1d7e6f01f1",
+        "selected_step": 512,
+        "fit": {
+          "arm": "myna1",
+          "rows": 8192,
+          "steps": 1024,
+          "lr": 1.5e-05,
+          "seed": 42,
+          "target_tokens": 8192,
+          "examples": "1fb53a9334f050be3d5c7f2826562c0302648d09aa557bd9b277ac800d874475",
+          "initial": "908aff64e703b2670792d4a34db5b2f145eee2c742d406c2c72185825432a236",
+          "loss": "first action, six-choice cross entropy, q/v LoRA layers 14 to 27"
+        }
+      }
+    ]
+  },
+  "unique_earlier_prompt_digests": 61763,
+  "distinct_queries_in_scored_and_control_runs": 9133,
+  "exact_intersection": 0,
+  "scope": "Archived input tables, including pools and unused tails. Do not sum the rows as independent exposures. The two release fits start at parent.safetensors. No earlier evaluation input, agent transcript or credential is needed. The comparison concerns these recorded tables, not pretraining."
+}

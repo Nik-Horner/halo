@@ -1,0 +1,40 @@
+{
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "gpu": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10",
+  "mode": "controls",
+  "inputs": {
+    "base.tar.gz": "384aba4fc623db05b1a2f9d415fc65ffd9f4b0f02fe3f886e51c14f760f7d874",
+    "src/competition/myna/audit.py": "b5b336a02942ac6e44d1de7ddc123aa1d6c1f3496c530b77e86039adf3efb7be",
+    "src/competition/myna/test_myna.py": "46664a2a66c4bb51ddfb8065be07aecf816675ab30374e1f0e53d578698757ad",
+    "src/competition/myna/libero.py": "f40686faf316262a5779c76c208bbc15e9dcaae66f0f783492cca41fe15b4829",
+    "src/competition/myna/train.py": "7d5db84efa5bf5b6a95a5df37d5e26ba934a23fab7c939da6d01bc0a8ad09196",
+    "src/competition/myna/data.py": "da541b840546515842a99f069fe956e92e4800abe44f43970bb24cc1d0ed98fb",
+    "src/competition/myna/score.py": "46c72d0675570f0cdc8f0e7c509f6595b436d2f8300656756d7052d73310bed4",
+    "src/competition/myna/camera/durable_procedure.py": "4749295a8c7013d596ca68b8532b16de141c32405552f1ffebcf3f1a96308458",
+    "src/competition/myna/camera/run.py": "74ac8d391da61e84c41958a71242041bfeaf5941def7c8d6ffd77bea4d194672",
+    "src/competition/myna/camera/fiducial_plane.py": "c7752bde2384f3ef8d5eab4b094cf5b0e3dc7dc279c2b54c1e4c508ae5b0eb2e",
+    "src/competition/myna/camera/edge.py": "059d6b96fbbf24807fab1a14f394c366ed4255bfcbdd270c2a9a79384efd0c86",
+    "src/competition/myna/camera/cell.py": "81ab2cbac58a48834bdd1b134408d55b0dfefd35ff04c7cf26649a301f091459",
+    "src/competition/myna/camera/qwen.json": "6a188526f805f70030bdcf21cc9065ce226f8db722d98f9d9b8b797f48e0b355",
+    "src/competition/myna/camera/gantry.py": "8e4b74ea279a603018eeedb760d5de5d7b2de92da0d6753dd403646e3dd475b5",
+    "src/competition/myna/camera/kitting_vision.py": "11e8d0b565efd588fbbfda7c11a0f7d8389bf70308e86994947d435ee4c9f309",
+    "src/competition/myna/camera/layout.json": "3ee1294dd8243a6008ceeedfcee0141186c09ae56fb78fb7a46aab4e198e22f8",
+    "src/competition/myna/configs/factor.yaml": "c466a3546cd308ac3ba9780090754f94ef0bd0e3bcb78bf878eff0b9883f62aa",
+    "src/competition/myna/configs/refine.yaml": "6e9a8f5430529ec9ff4cd682e6553a804e26f8a220d421f0f553f2b724b5ec36",
+    "hub/model/adapter_model.safetensors": "9266ad969b90082c1bafbc06b5fb468bf954c82a3c9a3413b3e2a70fdbf24275",
+    "hub/model/adapter_config.json": "25eb60de4ab761caf90b1dd5151391fcda1bfc40144ccb881a9c6b74b8735c0a",
+    "hub/model/parent.safetensors": "5a5b6af60f53031426fac1b6fc8c033e7c28ecd997f71ae85f73ca1d7e6f01f1",
+    "hub/data/evaluation.jsonl": "1339791761a156e244749f36128b30f4de4772286cf7df7b9fb07e96548d0776",
+    "hub/data/factor.jsonl": "44dee60278962e9a1573de363cc0a081a0c578f6594a98de6abb808a57bce78b",
+    "hub/data/refine.jsonl": "ffc79237ff901c976daead4a11ba2d5388a81bc1d57306e83a0ae22fb838316e",
+    "hub/data/replay.jsonl": "faa517cf2c92edc6fd4d005177c4459e51137ebc1e9db29bb87d93ec71cfd908"
+  },
+  "runs": {
+    "controls": {
+      "returncode": 0,
+      "seconds": 87.580880478,
+      "logsha": "ee36a62f3998f37247b0097fdb179f4a869bf48d35c1c92504502c885d81e1b3",
+      "checkout": "candidate"
+    }
+  }
+}

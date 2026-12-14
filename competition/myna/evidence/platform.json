@@ -1,0 +1,12 @@
+{
+  "training_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "gpu": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10",
+  "continuation_seconds": 457.97730578200003,
+  "release_training_job_metered_usd": "0.63436175",
+  "scope": "The release training job includes both complete fit stages, with selection at the midpoint of the second stage. Cost before credit application. Excludes prior adapters, development, verification, simulator runs and local compute.",
+  "earlier_standard_libero": {
+    "gpu": "L4",
+    "rollouts": 4000,
+    "metered_usd": "8.70062562"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "arm": "myna1",
+  "rows": 8192,
+  "steps": 1024,
+  "lr": 1.5e-05,
+  "seed": 42,
+  "target_tokens": 8192,
+  "examples": "32a9899d0dc58e4c08de3d15a5ff1d374b71c99aa2088f289dd168320878b4bd",
+  "initial": "1834c0de8ac1a52cffcfdb126d9ad038710487d1c8d09f110be6611ad104a71f",
+  "loss": "first action, ten-choice cross entropy, q/v LoRA layers 14 to 27"
+}

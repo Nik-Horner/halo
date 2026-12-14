@@ -1,0 +1,498 @@
+{
+  "uid": "4201231-3",
+  "checkpoint": "9266ad969b90082c1bafbc06b5fb468bf954c82a3c9a3413b3e2a70fdbf24275",
+  "case": {
+    "uid": "4201231-3",
+    "fixture_seed": 420123103,
+    "interrupt": true,
+    "scene": {
+      "live": [
+        [
+          "A",
+          "C",
+          "E",
+          "B",
+          "D"
+        ],
+        [
+          "E",
+          "D",
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      "teach": [
+        [
+          "G",
+          "I",
+          "H",
+          "J",
+          "F"
+        ],
+        [
+          "P",
+          "Q",
+          "Y",
+          "Z",
+          "X"
+        ]
+      ]
+    }
+  },
+  "panels": [
+    {
+      "phase": "teach",
+      "version": 0,
+      "moves": [
+        {
+          "item": [
+            "I",
+            "Z",
+            "+"
+          ],
+          "issuer": "demonstrator",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "G",
+            "X",
+            "+"
+          ],
+          "issuer": "demonstrator",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "F",
+            "Q",
+            "+"
+          ],
+          "issuer": "demonstrator",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "H",
+            "P",
+            "-"
+          ],
+          "issuer": "demonstrator",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "J",
+            "Y",
+            "+"
+          ],
+          "issuer": "demonstrator",
+          "physics_seconds": 2.38
+        }
+      ],
+      "sensors": [
+        {
+          "image": "7a92555fa2d78f4028d97455426cc3965ea5a19bbd14217433ac4bf1b718559e",
+          "state": {
+            "Y": "empty",
+            "Q": "empty",
+            "Z": "empty",
+            "P": "empty",
+            "X": "empty"
+          }
+        },
+        {
+          "image": "8e07055b6f04c527e09fd450934f04408e6f6aab9a12f3db8af6f26809141178",
+          "state": {
+            "Z": "I +45",
+            "Y": "empty",
+            "Q": "empty",
+            "P": "empty",
+            "X": "empty"
+          }
+        },
+        {
+          "image": "68aa7f9934e2b430fb6fe704152a8c690f53dc4a299423a04efc14158adbd6ae",
+          "state": {
+            "X": "G +45",
+            "Z": "I +45",
+            "Y": "empty",
+            "Q": "empty",
+            "P": "empty"
+          }
+        },
+        {
+          "image": "fa542e528f70a36bfd2325a32b05afb909f0619fc9d77dcedc2612bfc414b8b9",
+          "state": {
+            "Q": "F +45",
+            "X": "G +45",
+            "Z": "I +45",
+            "Y": "empty",
+            "P": "empty"
+          }
+        },
+        {
+          "image": "5b79864d18be387261dbe28ea9fe74579a5c88db69a9398075b07eee9ddb7107",
+          "state": {
+            "Q": "F +45",
+            "X": "G +45",
+            "Z": "I +45",
+            "P": "H -45",
+            "Y": "empty"
+          }
+        },
+        {
+          "image": "3c22e850f0c4bf516acba36c6468e365193c5621d1ec33e92f2eee4e7df44a40",
+          "state": {
+            "Y": "J +45",
+            "Q": "F +45",
+            "X": "G +45",
+            "Z": "I +45",
+            "P": "H -45"
+          }
+        }
+      ]
+    },
+    {
+      "phase": "teach",
+      "version": 1,
+      "moves": [
+        {
+          "item": [
+            "F",
+            "Q",
+            "+"
+          ],
+          "issuer": "demonstrator",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "J",
+            "Z",
+            "-"
+          ],
+          "issuer": "demonstrator",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "H",
+            "Y",
+            "+"
+          ],
+          "issuer": "demonstrator",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "G",
+            "X",
+            "-"
+          ],
+          "issuer": "demonstrator",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "I",
+            "P",
+            "-"
+          ],
+          "issuer": "demonstrator",
+          "physics_seconds": 2.38
+        }
+      ],
+      "sensors": [
+        {
+          "image": "7a92555fa2d78f4028d97455426cc3965ea5a19bbd14217433ac4bf1b718559e",
+          "state": {
+            "Y": "empty",
+            "Q": "empty",
+            "Z": "empty",
+            "P": "empty",
+            "X": "empty"
+          }
+        },
+        {
+          "image": "6038699864e854c2bfe2a351c1bef404f33d722a139418e15171115e16f12646",
+          "state": {
+            "Q": "F +45",
+            "Y": "empty",
+            "Z": "empty",
+            "P": "empty",
+            "X": "empty"
+          }
+        },
+        {
+          "image": "b8b6d4f6713defa28a33091956b3e73e685e17ebbca31bad5ce4c1ab6f0480ac",
+          "state": {
+            "Q": "F +45",
+            "Z": "J -45",
+            "Y": "empty",
+            "P": "empty",
+            "X": "empty"
+          }
+        },
+        {
+          "image": "e0f69ce0a8384924a94c28c3363c3e79afff1bae2919c321efc937e581438114",
+          "state": {
+            "Y": "H +45",
+            "Q": "F +45",
+            "Z": "J -45",
+            "P": "empty",
+            "X": "empty"
+          }
+        },
+        {
+          "image": "bbc229cf6f532f94f2e968e2cbb182d22346f240f20b6e178c68e41ffe7a6e50",
+          "state": {
+            "Y": "H +45",
+            "Q": "F +45",
+            "X": "G -45",
+            "Z": "J -45",
+            "P": "empty"
+          }
+        },
+        {
+          "image": "39b586c7e564522953fddf2abb21004848cc42a59ef9c73b19f3fe5a1251708a",
+          "state": {
+            "Y": "H +45",
+            "Q": "F +45",
+            "X": "G -45",
+            "Z": "J -45",
+            "P": "I -45"
+          }
+        }
+      ]
+    },
+    {
+      "phase": "live",
+      "version": 0,
+      "moves": [
+        {
+          "item": [
+            "C",
+            "C",
+            "+"
+          ],
+          "issuer": "robot",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "D",
+            "D",
+            "+"
+          ],
+          "issuer": "operator",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "A",
+            "A",
+            "+"
+          ],
+          "issuer": "robot",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "E",
+            "E",
+            "-"
+          ],
+          "issuer": "robot",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "B",
+            "B",
+            "+"
+          ],
+          "issuer": "robot",
+          "physics_seconds": 2.38
+        }
+      ],
+      "sensors": [
+        {
+          "image": "ef392c0ab732aab4c0282243d504d54f54546299a5cb20328e3815c664ed4bef",
+          "state": {
+            "D": "empty",
+            "E": "empty",
+            "A": "empty",
+            "C": "empty",
+            "B": "empty"
+          }
+        },
+        {
+          "image": "9c70cae648304bfa4705c62b8a8dcfed622424a0a8981b3793bf0641799a0931",
+          "state": {
+            "C": "C +45",
+            "D": "empty",
+            "E": "empty",
+            "A": "empty",
+            "B": "empty"
+          }
+        },
+        {
+          "image": "cd24b07806f01376251770c11efc7faa7de0627b9255afd1014bda8e27dc06cb",
+          "state": {
+            "D": "D +45",
+            "C": "C +45",
+            "E": "empty",
+            "A": "empty",
+            "B": "empty"
+          }
+        },
+        {
+          "image": "23bb450329ebe2505a3ed223a27751b55c917cf5ad2fc1f1111b106bc025cbe4",
+          "state": {
+            "A": "A +45",
+            "D": "D +45",
+            "C": "C +45",
+            "E": "empty",
+            "B": "empty"
+          }
+        },
+        {
+          "image": "8314141b393aae16f153e23f054cb4eb5471d9b899e600935feb1e6b1e07d612",
+          "state": {
+            "E": "E -45",
+            "A": "A +45",
+            "D": "D +45",
+            "C": "C +45",
+            "B": "empty"
+          }
+        },
+        {
+          "image": "7fb9281e81f07988b10dfb7a1389fd003593f171bcd2b3d1f4665e9870801f10",
+          "state": {
+            "E": "E -45",
+            "A": "A +45",
+            "D": "D +45",
+            "B": "B +45",
+            "C": "C +45"
+          }
+        }
+      ]
+    },
+    {
+      "phase": "live",
+      "version": 1,
+      "moves": [
+        {
+          "item": [
+            "D",
+            "D",
+            "+"
+          ],
+          "issuer": "robot",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "E",
+            "B",
+            "+"
+          ],
+          "issuer": "operator",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "B",
+            "C",
+            "-"
+          ],
+          "issuer": "robot",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "A",
+            "A",
+            "-"
+          ],
+          "issuer": "robot",
+          "physics_seconds": 2.38
+        },
+        {
+          "item": [
+            "C",
+            "E",
+            "-"
+          ],
+          "issuer": "robot",
+          "physics_seconds": 2.38
+        }
+      ],
+      "sensors": [
+        {
+          "image": "ef392c0ab732aab4c0282243d504d54f54546299a5cb20328e3815c664ed4bef",
+          "state": {
+            "D": "empty",
+            "E": "empty",
+            "A": "empty",
+            "C": "empty",
+            "B": "empty"
+          }
+        },
+        {
+          "image": "f2e630c014675ef3dff1881f79d8c508407ac40645954e1ceec4d005c5f78c50",
+          "state": {
+            "D": "D +45",
+            "E": "empty",
+            "A": "empty",
+            "C": "empty",
+            "B": "empty"
+          }
+        },
+        {
+          "image": "86b3e629afa63ad0623c6a32728bbc12ee117333a25d0c577fd0c8dfa8a155bc",
+          "state": {
+            "D": "D +45",
+            "B": "E +45",
+            "E": "empty",
+            "A": "empty",
+            "C": "empty"
+          }
+        },
+        {
+          "image": "4838629852cabf59ebe87ed3e52f5a9178dbf0c401910cf25efa53f279e3c333",
+          "state": {
+            "D": "D +45",
+            "B": "E +45",
+            "C": "B -45",
+            "E": "empty",
+            "A": "empty"
+          }
+        },
+        {
+          "image": "de5b3b2bed4aed4729166c2adf89db13928d3a358017d0885c16681d279dfd2a",
+          "state": {
+            "A": "A -45",
+            "D": "D +45",
+            "B": "E +45",
+            "C": "B -45",
+            "E": "empty"
+          }
+        },
+        {
+          "image": "56244bd77d22ccbdde35066e11e9ba6eb66a4c8d92ee5fd11c7db8249344185e",
+          "state": {
+            "E": "C -45",
+            "A": "A -45",
+            "D": "D +45",
+            "B": "E +45",
+            "C": "B -45"
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "First interrupted pair in which both versions passed on the release checkpoint, from the complete camera panel. Recorded actions rerendered in MuJoCo. Display camera, colors and labels are for visualization only. The inspection camera checks are from the unmodified simulation. Both operator interventions use the simulated gantry."
+}

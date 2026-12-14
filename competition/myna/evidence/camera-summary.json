@@ -1,0 +1,56 @@
+{
+  "base": {
+    "tag": "base",
+    "version": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "weight_bytes": 633364480,
+    "jobs": 240,
+    "success": 0,
+    "pairs": 120,
+    "both": 0,
+    "by_seed": {
+      "4201231": 0,
+      "4201232": 0,
+      "4201233": 0
+    },
+    "outcomes": {
+      "interrupted_success": 0,
+      "Occupied target or absent part": 177,
+      "false_stop": 63
+    },
+    "first_action": {
+      "calls": 184,
+      "median_ms": 47.222188
+    },
+    "later_action": {
+      "calls": 143,
+      "median_ms": 14.071
+    }
+  },
+  "tuned": {
+    "tag": "tuned",
+    "version": "9266ad969b90082c1bafbc06b5fb468bf954c82a3c9a3413b3e2a70fdbf24275",
+    "weight_bytes": 633364480,
+    "jobs": 240,
+    "success": 216,
+    "pairs": 120,
+    "both": 106,
+    "by_seed": {
+      "4201231": 74,
+      "4201232": 66,
+      "4201233": 76
+    },
+    "outcomes": {
+      "interrupted_success": 104,
+      "Occupied target or absent part": 21,
+      "false_stop": 3
+    },
+    "first_action": {
+      "calls": 240,
+      "median_ms": 47.822770500000004
+    },
+    "later_action": {
+      "calls": 825,
+      "median_ms": 14.273501
+    }
+  }
+}

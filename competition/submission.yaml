@@ -1,165 +1,410 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
-
 schema: 1
-
-# ------------------------------------------------------------------------------------------------------------
-# 1. What this is                                                                               (every track)
-# ------------------------------------------------------------------------------------------------------------
-
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
-
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
-partner_tracks: []
-
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 2. How we run it                                                                              (every track)
-# ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
+track: ft-hf
+partner_tracks:
+- modal
+title: Myna 1 — How Much Intelligence Does a Robot Need?
+description: Halo LoRA post-training of Qwen3-0.6B for one-demonstration kitting with predicted object memory and live progress. Compare complete
+  paired jobs under fixed and reworded prompts.
+base_commit: "a7d02b5d56f41fd53ab51a26f8fa7770c5405388"
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: |
+    python -B - <<'MYNA_EVALUATOR'
+    """Five-part kitting. Batched online decisions, no teacher forcing or target feedback."""
 
-# ------------------------------------------------------------------------------------------------------------
-# 3. What you measured                                                                          (every track)
-# ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
+    import argparse
+    import hashlib
+    import json
+    import os
+    import shutil
+    import sys
+    from importlib import import_module
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    import torch
+    from huggingface_hub import hf_hub_download
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    BASE = "Qwen/Qwen3-0.6B"
+    REV = "c1899de289a04d12100db370d81485cdf75e47ca"
+    MODEL = "Nik6/myna-1"
+    DATA = "Nik6/myna-1-data"
+    MODEL_REV = "9005c4dcb1ed5ed025074ed01678fc96a093d271"
+    DATA_REV = "849222aef80a47ab1b7414c46fffdbaa272c427c"
+    HASHES = {
+        "evaluation.jsonl": "1339791761a156e244749f36128b30f4de4772286cf7df7b9fb07e96548d0776",
+        "adapter_model.safetensors": "9266ad969b90082c1bafbc06b5fb468bf954c82a3c9a3413b3e2a70fdbf24275",
+        "adapter_config.json": "25eb60de4ab761caf90b1dd5151391fcda1bfc40144ccb881a9c6b74b8735c0a",
+        "parent.safetensors": "5a5b6af60f53031426fac1b6fc8c033e7c28ecd997f71ae85f73ca1d7e6f01f1",
+    }
+    PARTS = "ABCDE"
+    SEEDS = (4201231, 4201232, 4201233)
+
+
+    def fetch(name, checksum=None):
+        dataset = name.endswith(".jsonl")
+        if root := os.getenv("MYNA_INPUTS"):
+            path = Path(root) / ("data" if dataset else "model") / name
+        else:
+            path = Path(
+                hf_hub_download(
+                    DATA if dataset else MODEL,
+                    name,
+                    repo_type="dataset" if dataset else "model",
+                    revision=DATA_REV if dataset else MODEL_REV,
+                    token=False,
+                )
+            )
+        if hashlib.sha256(path.read_bytes()).hexdigest() != (checksum or HASHES[name]):
+            raise ValueError(f"Unexpected contents for {name}")
+        return path
+
+
+    def binding(lesson, live, alternate=False):
+        before, slots, actions = lesson
+        for part, socket, _ in actions:
+            for kind, old, new, chosen in [("part", before, live[0], part), ("socket", slots, live[1], socket)]:
+                instruction = (
+                    f"Match this {kind} by position across two rows. Give its new letter."
+                    if alternate
+                    else f"Transfer the demonstrated {kind} to the live rack. Answer with a letter only."
+                )
+                yield (
+                    f"{instruction}\nTeaching rack: {' '.join(old)}\nSelection: {chosen}\nLive rack: {' '.join(new)}\nSelection:",
+                    PARTS,
+                )
+
+
+    def pick(memory, installed, alternate=False):
+        order = " ".join(x[0] for x in memory) or "?"
+        done = " ".join(sorted(installed)) or "none"
+        instruction = (
+            "Resume the assembly from the observed state. Skip parts that are already in place."
+            if alternate
+            else "Execute the taught sequence. Reply with one letter."
+        )
+        return (
+            f"{instruction}\nPick order: {order}\nAlready installed: {done}\nNext unused part (F means finished):",
+            "ABCDEF",
+        )
+
+
+    def place(memory, part, alternate=False):
+        lines = "\n".join(f"{p} into {s} turn {t}" for p, s, t in memory) or "?"
+        where = turn = "Read one demonstrated operation. Reply with one letter."
+        if alternate:
+            where = "Find the destination for this part on the assembly card. Give its letter."
+            turn = "Which way should the gripper rotate this part? Use the work instructions below."
+        return [
+            (
+                f"{where}\n{lines}\nPart: {part}\nSocket:",
+                PARTS,
+            ),
+            (
+                f"{turn}\n{lines}\nPart: {part}\nTurn (A for + and B for -):",
+                "AB",
+            ),
+        ]
+
+
+    def execute(obs, ask, interventions, condition="shown"):
+        """A symbolic fixture rejects occupied destinations and unavailable parts."""
+        alternate = condition == "reworded"
+        ids = range(len(obs))
+        memories = [[] for _ in ids]
+        if condition != "absent":
+            letters = iter(ask([q for lesson, live in obs for q in binding(lesson, live, alternate)]))
+            for i, (lesson, _) in enumerate(obs):
+                memories[i] = [[next(letters), next(letters), t] for _, _, t in lesson[2]]
+        state = [[] for _ in ids]
+        stops = [False for _ in ids]
+        active = list(ids)
+        for step in range(6):
+            if not active:
+                break
+            requests = []
+            for i in active:
+                seen = [m[0] for k, m in enumerate(state[i]) if condition != "blind" or k != 1 or not interventions[i]]
+                requests.append(pick(memories[i], seen, alternate))
+            parts = dict(zip(active, ask(requests), strict=True))
+            pending = []
+            for i, p in parts.items():
+                if p == "F":
+                    stops[i] = True
+                elif step < 5:
+                    pending.append(i)
+            fields = iter(ask([q for i in pending for q in place(memories[i], parts[i], alternate)]))
+            active = []
+            for i in pending:
+                action = [parts[i], next(fields), "+" if next(fields) == "A" else "-"]
+                trial = [action]
+                if step == 0 and interventions[i]:
+                    trial.append(interventions[i])
+                for move in trial:
+                    if any(move[0] == p or move[1] == s for p, s, _ in state[i]):
+                        break
+                    state[i].append(move)
+                else:
+                    active.append(i)
+        return list(zip(state, stops, strict=True))
+
+
+    def grade(rows, predictions):
+        jobs = []
+        for row, (moves, stop) in zip(rows, predictions, strict=True):
+            want = row["goal"].copy()
+            if row["interrupt"]:
+                want[1], want[2] = want[2], want[1]
+            jobs.append(
+                {
+                    "pair": row["pair"],
+                    "version": row["version"],
+                    "interrupt": row["interrupt"],
+                    "moves": moves,
+                    "stop": stop,
+                    "success": bool(stop and moves == want),
+                }
+            )
+        ok = [j["success"] for j in jobs]
+        if not ok or len(ok) % 2:
+            raise ValueError("Expected complete pairs")
+        both = sum(a and b for a, b in zip(ok[::2], ok[1::2], strict=True))
+        return {
+            "jobs": len(ok),
+            "completed": sum(ok),
+            "interrupted": sum(j["success"] and j["interrupt"] for j in jobs),
+            "pairs": len(ok) // 2,
+            "both": both,
+            "rate": both / (len(ok) // 2),
+            "false_stops": sum(j["stop"] and not j["success"] for j in jobs),
+        }, jobs
+
+
+    def predict(model, tok, questions, batch=48):
+        idx = [tok.encode(c, add_special_tokens=False) for c in "ABCDEF"]
+        if any(len(v) != 1 for v in idx):
+            raise ValueError("Expected single token labels")
+        out = []
+        with torch.inference_mode():
+            for offset in range(0, len(questions), batch):
+                group = questions[offset : offset + batch]
+                chat = [
+                    tok.apply_chat_template(
+                        [{"role": "user", "content": q}], tokenize=False, add_generation_prompt=True, enable_thinking=False
+                    )
+                    for q, _ in group
+                ]
+                x = tok(chat, padding=True, return_tensors="pt").to(model.device)
+                pos = (x.attention_mask.cumsum(-1) - 1).clamp_min(0)
+                y = (
+                    model(**x, position_ids=pos, use_cache=False, logits_to_keep=1)
+                    .logits[:, -1, [v[0] for v in idx]]
+                    .float()
+                    .cpu()
+                )
+                out.extend(menu[int(v[: len(menu)].argmax())] for (_, menu), v in zip(group, y, strict=True))
+        return out
+
+
+    def evaluate(tag, tok, panels, conditions, output):
+        model = AutoModelForCausalLM.from_pretrained(BASE, revision=REV, dtype=torch.float32, token=False).cuda().eval()
+        if tag not in ("base", BASE):
+            with TemporaryDirectory() as tmp:
+                if tag in ("parent", "tuned", MODEL):
+                    shutil.copy(fetch("adapter_config.json"), tmp)
+                    name = "parent.safetensors" if tag == "parent" else "adapter_model.safetensors"
+                    shutil.copy(fetch(name), Path(tmp) / "adapter_model.safetensors")
+                else:
+                    tmp = Path(tag).resolve(strict=True)
+                model = PeftModel.from_pretrained(model, str(tmp)).merge_and_unload().eval()
+        for condition in conditions:
+            for seed, rows in panels.items():
+                torch.manual_seed(seed)
+                obs = [(r["lesson"], r["live"]) for r in rows]
+                interventions = [r["goal"][2] if r["interrupt"] else None for r in rows]
+                asked = []
+
+                def ask(questions, log=asked):
+                    answers = predict(model, tok, questions)
+                    if output is not None:
+                        log.extend(
+                            [hashlib.sha256(q.encode()).hexdigest(), menu, answer]
+                            for (q, menu), answer in zip(questions, answers, strict=True)
+                        )
+                    return answers
+
+                preds = execute(obs, ask, interventions, condition)
+                stats, trace = grade(rows, preds)
+                report = dict(model=tag, seed=seed, condition=condition, **stats)
+                sys.stdout.write(json.dumps(report) + "\n")
+                sys.stdout.flush()
+                output.append(dict(**report, trace=trace, questions=asked))
+
+
+    def main():
+        p = argparse.ArgumentParser()
+        p.add_argument("--model", help="base, tuned, parent, Qwen/Qwen3-0.6B, Nik6/myna-1 or local adapter directory")
+        p.add_argument("--seed", type=int)
+        p.add_argument("--controls", action="store_true")
+        p.add_argument("--output", type=Path)
+        args = p.parse_args()
+        rows = list(map(json.loads, fetch("evaluation.jsonl").read_text().splitlines()))
+        panels = {s: [r for r in rows if r["seed"] == s] for s in SEEDS}
+        if args.seed is not None:
+            if args.seed in panels:
+                panels = {args.seed: panels[args.seed]}
+            else:
+                # Extra seeds use the local procedural generator in the competition checkout.
+                panels = {args.seed: list(import_module("data").jobs(args.seed))}
+        tok = AutoTokenizer.from_pretrained(BASE, revision=REV, padding_side="left", token=False)
+        reports = []
+        for tag in [args.model] if args.model else ["base", "tuned"]:
+            evaluate(tag, tok, panels, ["shown", "reworded"], reports)
+        if args.controls:
+            evaluate("parent", tok, panels, ["shown", "reworded"], reports)
+            evaluate("tuned", tok, panels, ["absent", "blind"], reports)
+        for tag, condition in sorted({(r["model"], r["condition"]) for r in reports}):
+            group = [r for r in reports if (r["model"], r["condition"]) == (tag, condition)]
+            total = sum(r["pairs"] for r in group)
+            passed = sum(r["both"] for r in group)
+            sys.stdout.write(
+                json.dumps(
+                    {
+                        "model": tag,
+                        "condition": condition,
+                        "total_pairs": total,
+                        "passed": passed,
+                        "paired_success": passed / total,
+                    }
+                )
+                + "\n"
+            )
+        if args.output:
+            args.output.write_text(json.dumps(reports, sort_keys=True) + "\n")
+
+
+    if __name__ == "__main__":
+        main()
+    MYNA_EVALUATOR
+  config: ''
+  gpus: 1
+  hardware: H100
+  minutes: 0.9893757150333333
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
-
-# ------------------------------------------------------------------------------------------------------------
-# 4. Optimization tracks                                                                         (opt-* only)
-# ------------------------------------------------------------------------------------------------------------
+  metric: Fraction of layouts passing both five-part jobs with the fixed interface
+  unit: fraction
+  baseline: 0.0
+  value: 0.8583333333333333
+  repeats: 3
+  seed: 42
+  conditions: Single H100, float32, greedy first token within menu, batch up to 48, training maximum 384 tokens. 40 paired layouts per evaluation
+    seed. Both sequences must finish in order with correct sockets, turns and stop. Alternate layouts include one operator move. Reworded results
+    reported separately.
+  points:
+  - label: fixed seed 4201231
+    baseline: 0.0
+    value: 0.875
+  - label: fixed seed 4201232
+    baseline: 0.0
+    value: 0.775
+  - label: fixed seed 4201233
+    baseline: 0.0
+    value: 0.925
+  - label: reworded seed 4201231
+    baseline: 0.0
+    value: 0.075
+  - label: reworded seed 4201232
+    baseline: 0.0
+    value: 0.125
+  - label: reworded seed 4201233
+    baseline: 0.0
+    value: 0.125
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
-  category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
-  dataset: ""
-  subset: ""
-  dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
-
-# ------------------------------------------------------------------------------------------------------------
-# 5. Post-training tracks                                                                         (ft-* only)
-# ------------------------------------------------------------------------------------------------------------
+  category: ''
+  dataset: ''
+  subset: ''
+  dataset_reason: ''
+  post: ''
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
-
-# ------------------------------------------------------------------------------------------------------------
-# 6. Best-use tracks                                                               (anything in partner_tracks)
-# ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
+  checkpoint: https://huggingface.co/Nik6/myna-1
+  recipe: competition/myna/configs/factor.yaml
+  command: PYTHONPATH=. python -B competition/myna/train.py
+  dataset: https://huggingface.co/datasets/Nik6/myna-1-data
+  dataset_code: competition/myna/data.py
+  generated_with: []
+  eval_command: python -B competition/myna/score.py --model "${MODEL:-Nik6/myna-1}" ${SEED:+--seed "$SEED"}
+  eval_data: https://huggingface.co/datasets/Nik6/myna-1-data/resolve/849222aef80a47ab1b7414c46fffdbaa272c427c/evaluation.jsonl
+  post: https://x.com/topcrewai/status/2132354874687852829
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
-  video: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 7. Which submission is judged, and the rest                                                   (every track)
-# ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
+  used: Modal H100 for two-stage training and matched verification. Modal L4s for earlier simulation.
+  url: https://huggingface.co/spaces/Nik6/myna-1
+  video: https://huggingface.co/spaces/Nik6/myna-1/resolve/main/myna-1.mp4
+final_review: true
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+builds_on:
+- https://huggingface.co/Qwen/Qwen3-0.6B
+- https://huggingface.co/datasets/TianxingChen/RoboTwin2.0
+- https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0
+- https://zenodo.org/records/10708763
+- https://huggingface.co/datasets/lerobot/robomme
+- https://github.com/RoboMME/robomme_benchmark
+- https://github.com/RoboTwin-Platform/RMBench
+- https://github.com/jackbjed/embodied-astra-robomme
+- https://github.com/Lifelong-Robot-Learning/LIBERO
+- https://huggingface.co/datasets/dinyu/libero-raw-hdf5
+- https://huggingface.co/lerobot/smolvla_libero
+- https://github.com/ml-explore/mlx-lm
+- https://github.com/google-deepmind/mujoco
+- https://github.com/opencv/opencv
+- https://github.com/huggingface/peft
+- https://github.com/huggingface/transformers
+writeup: https://huggingface.co/spaces/Nik6/myna-1
+artifacts:
+- competition/myna/evidence/anonymous.json
+- competition/myna/evidence/audit.json
+- competition/myna/evidence/camera-base.jsonl.gz
+- competition/myna/evidence/camera-pair.json
+- competition/myna/evidence/camera-summary.json
+- competition/myna/evidence/camera-tuned.jsonl.gz
+- competition/myna/evidence/choices.json.gz
+- competition/myna/evidence/clean-rerun.json
+- competition/myna/evidence/earlier-pilot.json
+- competition/myna/evidence/evaluation-hardware.json
+- competition/myna/evidence/factor-receipt.json
+- competition/myna/evidence/factor-trainer_state.json
+- competition/myna/evidence/libero-summary.json
+- competition/myna/evidence/libero.json.gz
+- competition/myna/evidence/movecube-clock.json
+- competition/myna/evidence/parent-history.json
+- competition/myna/evidence/platform.json
+- competition/myna/evidence/protocol.txt
+- competition/myna/evidence/public-inputs.json
+- competition/myna/evidence/refine-receipt.json
+- competition/myna/evidence/refine-trainer_state.json
+- competition/myna/evidence/repeat-fit.json
+- competition/myna/evidence/robomme-original.json.gz
+- competition/myna/evidence/robomme-split.json
+- competition/myna/evidence/timing.json
+- competition/myna/evidence/training-hardware.json
+- competition/myna/evidence/training-verified.json
+agents:
+- name: Codex
+  model: GPT-6
+notes: Branch codex/myna-1-ft-hf. The inline command is score.py verbatim for use on unmodified Halo. The supplied parent is the start of the
+  two-stage continuation. See configs/refine.yaml for stage two. RoboMME and LIBERO concern earlier adapters. The X post links the writeup and
+  covers the earlier RoboMME study. No agent trajectories submitted.
+limitations: Known position convention, shared primitives, synthetic symbolic test. A direct rule solves all pairs. Rewording cuts performance.
+  No physical robot or external rank.
+extra:
+  model: "Qwen/Qwen3-0.6B"
+  base_revision: "c1899de289a04d12100db370d81485cdf75e47ca"
+  adapter_sha256: "9266ad969b90082c1bafbc06b5fb468bf954c82a3c9a3413b3e2a70fdbf24275"
+  model_revision: "9005c4dcb1ed5ed025074ed01678fc96a093d271"
+  data_revision: "849222aef80a47ab1b7414c46fffdbaa272c427c"
+  branch: "codex/myna-1-ft-hf"
+  pairs: "0/120 to 103/120"
+  jobs: "0/240 to 210/240"
+  reworded: "0/120 to 13/120 pairs"
+  timing: "59.362542902 s cold and 48.798212528 s warm"
+  refinement: "competition/myna/configs/refine.yaml"

@@ -1,0 +1,55 @@
+{
+  "prior_adapter": "2a5402906beddc97a25217ef0940b916cc83d4d8fa1bc49e9c0ad1ff46550b78",
+  "standard": {
+    "starts": 2000,
+    "action": {
+      "successes": 1549,
+      "policy_ms_per_success": 239.53593185990962
+    },
+    "controller": {
+      "successes": 1531,
+      "policy_ms_per_success": 228.05264143762247
+    },
+    "same_opening": 1968,
+    "by_suite": {
+      "libero_10": {
+        "action": 349,
+        "controller": 336
+      },
+      "libero_goal": {
+        "action": 447,
+        "controller": 446
+      },
+      "libero_object": {
+        "action": 395,
+        "controller": 388
+      },
+      "libero_spatial": {
+        "action": 358,
+        "controller": 361
+      }
+    },
+    "interval_pp": [
+      -2.2,
+      3.8
+    ]
+  },
+  "timing_subset": {
+    "starts": 120,
+    "action": {
+      "successes": 98,
+      "policy_ms_per_success": 63.55776987755102,
+      "first_command_median_ms": 16.145062499999998
+    },
+    "controller": {
+      "successes": 96,
+      "policy_ms_per_success": 53.83467986458333,
+      "first_command_median_ms": 15.7281455
+    },
+    "smolvla": {
+      "successes": 97,
+      "policy_ms_per_success": 6112.024016154638,
+      "first_command_median_ms": 260.94512499999996
+    }
+  }
+}

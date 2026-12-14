@@ -1,0 +1,54 @@
+{
+  "task": "MoveCube",
+  "episode": 17,
+  "both_native_verdicts": "success",
+  "halo_elapsed_seconds": 3.897031235,
+  "astra_published_episode_seconds": 107.0,
+  "astra_aggregate_api_seconds": 104.78213500976562,
+  "astra_reconstructed_action_windows": [
+    {
+      "start": 21.346014169546272,
+      "end": 22.0,
+      "frame_start": 255,
+      "frames": 46
+    },
+    {
+      "start": 42.60192166841947,
+      "end": 43.0,
+      "frame_start": 301,
+      "frames": 28
+    },
+    {
+      "start": 65.67300708477313,
+      "end": 66.0,
+      "frame_start": 329,
+      "frames": 23
+    },
+    {
+      "start": 86.63035583496094,
+      "end": 87.0,
+      "frame_start": 352,
+      "frames": 26
+    },
+    {
+      "start": 94.68722416804387,
+      "end": 95.0,
+      "frame_start": 378,
+      "frames": 22
+    },
+    {
+      "start": 106.84361208402194,
+      "end": 107.0,
+      "frame_start": 400,
+      "frames": 11
+    }
+  ],
+  "astra_source": "https://embodied-astra.github.io/videos/MoveCube_ep17.mp4",
+  "clock": "One shared display clock. Quiet intervals accelerate for both sides together.",
+  "limits": {
+    "halo": "Reset returned to terminal native step returned. Setup time is excluded.",
+    "astra": "Request timestamps and aggregate client timing; action-frame times estimated.",
+    "cross_team": "Independent simulator sessions and different implementations."
+  },
+  "video_frame_count": 808
+}

@@ -1,0 +1,342 @@
+{
+  "training_sha256": "8bc1ed1fa09549df1b76fe067ccb7691941df07aaa715b3355f27d837686af26",
+  "training_rows": 19090,
+  "adapter_sha256": "1cb718c72b486de5213ee1fd57cc35293cbd52064250095892364552fb67ccc4",
+  "benchmark_revision": "3f3af5489b65bbce104975ea7a4d8cc9605dc2fb",
+  "patternlock_replay_sha256": "b41d9e848b85aeba7a0f2c3d3913ddd4b5e06fb232e48b3a04b93e18116968f3",
+  "patternlock_prompt_overlap": {
+    "episode_count": 20,
+    "decision_count": 226,
+    "distinct_prompt_count": 226,
+    "exact_prompt_overlaps": 0
+  },
+  "stopcube_prompt_overlap": {
+    "prompted_episodes": 19,
+    "live_model_calls": 538,
+    "exact_live_prompt_overlaps": 538,
+    "distinct_live_prompts": 155,
+    "press_calls": 18,
+    "exact_press_prompt_overlaps": 18
+  },
+  "routestick_prompt_overlap": {
+    "live_calls": 202,
+    "distinct_prompts": 202,
+    "exact_prompt_overlaps": 4,
+    "episodes_with_overlap": [
+      16
+    ]
+  },
+  "compiled_count_prompt_overlap": {
+    "BinFill": {
+      "queried_states_per_table_compilation": 232,
+      "distinct_prompts": 7,
+      "exact_prompt_overlaps": 232,
+      "distinct_exact_prompt_overlaps": 7
+    },
+    "PickXtimes": {
+      "queried_states_per_table_compilation": 65,
+      "distinct_prompts": 7,
+      "exact_prompt_overlaps": 65,
+      "distinct_exact_prompt_overlaps": 7
+    },
+    "VideoRepick": {
+      "queried_states_per_table_compilation": 26,
+      "distinct_prompts": 7,
+      "exact_prompt_overlaps": 26,
+      "distinct_exact_prompt_overlaps": 7
+    },
+    "SwingXtimes": {
+      "queried_states_per_table_compilation": 35,
+      "distinct_prompts": 4,
+      "exact_prompt_overlaps": 35,
+      "distinct_exact_prompt_overlaps": 4
+    }
+  },
+  "route_and_count_receipt_sha256": {
+    "route-release-ood.json.gz": "7aa80f9b2a328de08b3a510d5380a6cca818167518da86b0d35188055164828a",
+    "binfill-release-ood.json.gz": "455e893c9162782a8927ac6ff92c8fa595236add6977f4e2a5da47f6900c2fd3",
+    "pickxtimes-release-ood.json.gz": "d1a6f0e66e0c7fd6c80e5d8fb600445e392385c483b251b7f51d9e5388aebeaa",
+    "videorepick-release-ood.json.gz": "e6a62c35038999af15391df0aa43abfff34118c7bc369724aae52dfa9cc101ac",
+    "feedback-controller-expansion.json.gz": "ad8ee60670fcc669c4f6349e2ac273cfb90978e7a2b1ff669d1e4e2b32858593"
+  },
+  "permanence_prompt_overlap": {
+    "compiled_queries_per_condition": 72,
+    "compiled_exact_prompt_overlaps": 0,
+    "native": {
+      "VideoUnmask": {
+        "tuned": {
+          "episodes_reaching_recall": 20,
+          "native_table_lookups": 40,
+          "exact_prompt_overlaps": 0,
+          "correct_ordered_plans": 20,
+          "native_successes": 18
+        },
+        "base": {
+          "episodes_reaching_recall": 20,
+          "native_table_lookups": 40,
+          "exact_prompt_overlaps": 0,
+          "correct_ordered_plans": 0,
+          "native_successes": 0
+        }
+      },
+      "ButtonUnmask": {
+        "tuned": {
+          "episodes_reaching_recall": 20,
+          "native_table_lookups": 40,
+          "exact_prompt_overlaps": 0,
+          "correct_ordered_plans": 20,
+          "native_successes": 19
+        },
+        "base": {
+          "episodes_reaching_recall": 20,
+          "native_table_lookups": 40,
+          "exact_prompt_overlaps": 0,
+          "correct_ordered_plans": 0,
+          "native_successes": 0
+        }
+      },
+      "VideoUnmaskSwap": {
+        "tuned": {
+          "episodes_reaching_recall": 20,
+          "native_table_lookups": 40,
+          "exact_prompt_overlaps": 0,
+          "correct_ordered_plans": 20,
+          "native_successes": 18
+        },
+        "base": {
+          "episodes_reaching_recall": 20,
+          "native_table_lookups": 40,
+          "exact_prompt_overlaps": 0,
+          "correct_ordered_plans": 0,
+          "native_successes": 0
+        }
+      },
+      "ButtonUnmaskSwap": {
+        "tuned": {
+          "episodes_reaching_recall": 19,
+          "native_table_lookups": 38,
+          "exact_prompt_overlaps": 0,
+          "correct_ordered_plans": 19,
+          "native_successes": 17
+        },
+        "base": {
+          "episodes_reaching_recall": 19,
+          "native_table_lookups": 38,
+          "exact_prompt_overlaps": 0,
+          "correct_ordered_plans": 0,
+          "native_successes": 0
+        }
+      }
+    }
+  },
+  "pickhighlight_prompt_overlap": {
+    "episode_deduplicated_live_inputs": 133,
+    "distinct_live_inputs": 108,
+    "exact_prompt_overlaps": 43,
+    "episodes_with_overlap": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "insertpeg_prompt_overlap": {
+    "compiled_queries": 4,
+    "exact_prompt_overlaps": 0
+  },
+  "filtered_ordinal_prompt_overlap": {
+    "compiled_labelings": 192,
+    "exact_fitted_prompts_excluded": 22,
+    "retained_exact_fit_overlaps": 0
+  },
+  "permanence_and_reference_receipt_sha256": {
+    "videounmask-release-ood.json.gz": "7b3545c74270e9b084b36c9c4e857ad31438a098ce17f7f1fbc1793b92e27ad8",
+    "buttonunmask-release-ood.json.gz": "85e7131e67d488f1fdd11e9cb9bd92aacd9611f4f8dc2a0772ce99491aedcf85",
+    "videounmaskswap-release-ood.json.gz": "f140ca12592f9d72467232e2699bef1a5ec7ce5da78395cfd93957584bbf1b09",
+    "buttonunmaskswap-release-ood.json.gz": "65f5b7353fb963f45c23545a0d6aa37863847c0e5271306eb28492823f10a39c",
+    "insertpeg-release-ood.json.gz": "fec5208cd4fb02664750cb14e295e7c52a1ef7501d143d44a71406a71fc92d0a",
+    "videoplaceorder-release-ood.json.gz": "c1979e57ce3f41b71c1ad16470ed80abf7f399834dc845d24a23126a6611cda9",
+    "ordinal-vote-replay.json.gz": "0eabdc3844287271299667ee5eb27b43d5abaf7efd03b92031d37eb0a3620082"
+  },
+  "movecube_feature_overlap": {
+    "distinct_training_matrices": 420,
+    "evaluated": {
+      "test": {
+        "episode_count": 50,
+        "exact_feature_overlaps": 0,
+        "within_1_mm_rms": 3,
+        "within_2_mm_rms": 14,
+        "minimum_nearest_feature_rms_mm": 0.7638
+      },
+      "ood_test": {
+        "episode_count": 20,
+        "exact_feature_overlaps": 0,
+        "within_1_mm_rms": 0,
+        "within_2_mm_rms": 2,
+        "minimum_nearest_feature_rms_mm": 1.9365
+      }
+    }
+  },
+  "released_scene_seed_overlap": {
+    "BinFill": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "9f8d193a7792cbc8ff8e3cf2059b3b2450fbb9657cae19cf5b73c7f79691d908",
+        "val": "24da5261ef18f91b08c05123bca302b1c0576766a23d1293d4af0cc84b4b7a02",
+        "ood_test": "5eac4369f6b17dad17d340d4ce0884245fe192a84c55cdb39a8630fe67bc22a4"
+      }
+    },
+    "ButtonUnmaskSwap": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "ab83b540638d43147262927698980a17446d60677e621715f3cfeb10b0211cc7",
+        "val": "e5560fb4cbdbf85605abb9717c8413cb790f12cf0c43873614aab195b42071f4",
+        "ood_test": "fc957da9f83068b3e7807ad26f16c8e1f431152bf80d455276349b13a7b7f7a5"
+      }
+    },
+    "ButtonUnmask": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "1dce0d86fc611bd76c4cf30652a7cd3395bfc1dedcc63afbb1ca5d4429ed7ac7",
+        "val": "ca6f53225f8be40b10a0ce9b6da729aef338b07f9905ca2555bbcba67a19e966",
+        "ood_test": "d6736533855ef3e60501e2233f66bf848835b6f87f211e8ea280d0c5e76cb3b6"
+      }
+    },
+    "InsertPeg": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "bb7b9e16fbcd3b317c6d2bc8fae4e25e2f85258a6bacd9fe2d5742fa2353afbb",
+        "val": "86e86a13e0eb9d3afc72f43ffb01b89acffda17d462d8f04abd2febd419fa347",
+        "ood_test": "4a9996cb8e4f1c090e43978a0ca8f00b49bfee16b6e1a965d14bacc31186683f"
+      }
+    },
+    "MoveCube": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "ffdd7404b3aa10ea76fdf83f37b9020984b8eef530bfa7cd74db9db3f11c7dfd",
+        "val": "695c2aaa74f3d7852b0def7d6a2e73a8e1584ee288b4bd83d6ae3de9ee2dfbd7",
+        "ood_test": "b6f45a635f083924f4d39aa0208507656d189ed6f304cbb9a593d82ee2d17ac6"
+      }
+    },
+    "PatternLock": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "636431f1fa2375ddb42d2687a6ee1e91940fb7c75d0a9134efe069eb65a6f4ef",
+        "val": "733bf5a13aa2373cdaaa08bca7b1e14319fa1cd4da082158f9b08eaf89ec3a28",
+        "ood_test": "bb9d0659fe88ad63a1efc3dbef1720dbe712a61252e31defd8fcc0b6b715ad51"
+      }
+    },
+    "PickHighlight": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "4ecfe6d79ec86bb183a5d7b0c85e3f963f8e617a9e654c052e4c2e61aeff8a00",
+        "val": "417e4a2dc83143dd9a6c8b0174ea4636a3969fa58521939ccdfc71dcb7a758cc",
+        "ood_test": "5dfa7b1b2230b1c73c2e4ec910c79620e69366fc18718c0c5ad86361f9ee2c1f"
+      }
+    },
+    "PickXtimes": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "8e74205d7b2a6e44405e491f397a5b8976bafe141e0521eb6a081ab301ef7500",
+        "val": "991bff765dc1defc8a53d1fd8d3c0c3e70e614436844e5a0a569f9a8dd9aaf83",
+        "ood_test": "2ce62279df4ce16f66454a3c6dfa652fb7cd2a3cb79d8fec30878fa87ff3d9e2"
+      }
+    },
+    "RouteStick": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "758fed27d275d167fe98ccdf1c3c64f9aa9f8518bf3e002d605fc36c2fdeb42a",
+        "val": "54311ab99df2c1fa85c64f2ea268ac048f983dc3c1a8994c4a03ea8c67acc145",
+        "ood_test": "be585e38be8d35fcedf0f469cb51083a63715ff33918fdb2bb83d3dc5c238860"
+      }
+    },
+    "StopCube": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "a25b595c7db754fe35c6c6c24ba48c6ba297f1bf4c444cde2e279e1496619f02",
+        "val": "e4273c56de00c05794d7942d04e5f382df723d382a3f5e08b7a69610cc9be679",
+        "ood_test": "3e3751c00d958f4828542a70e72d311d1a5d20d06f280c29db47ac7db97cb586"
+      }
+    },
+    "SwingXtimes": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "800fe030a9602a8e97591a459b38ac778a35347ff992dad1d128bd77ff944a45",
+        "val": "ffc9273359d42e187bae2e1cca37d189e4adb6b7b8199f283766102b36a3b55a",
+        "ood_test": "73ccd2686b7a94ae54fa4113724148caf790e9909ff9f39e4f425482e8a17b2e"
+      }
+    },
+    "VideoPlaceButton": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "2f86ccd55df940ef0a0bf55096ee6915ee737569385634699d1aa19b2258644a",
+        "val": "08bad730bffa4dbacb64c1ea9184a256a46f3dc37171b5e29218b82d301614af",
+        "ood_test": "96e6169c48a2c90684b7aed1c5d1279f15df4377a89e6cc1612ab2fd272346f5"
+      }
+    },
+    "VideoPlaceOrder": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "26f4ec3db11dc029e71665da839b883facd6e339efb5905510ac2702e5df2b7c",
+        "val": "3f03a284cd4927b9e4271805b3c722c766e1b8ad9dfa5eef9a08c457c382136a",
+        "ood_test": "a1863a5257e69503d36790c938e56c7dc4fc485fca91dc68ec924ee82cdf1ecd"
+      }
+    },
+    "VideoRepick": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "bf4e30c0f858fb6c2b4252bccc4537b3b5af5ae3128c7970ba361169fde76077",
+        "val": "dd62f96344cbaef36f45af4260068e7fae123ff589a170b8abc612ab3593d0ea",
+        "ood_test": "45c8764960e1cbef5fe1a4395b607b232bee9a069d7bd7c12a7921ec6093737e"
+      }
+    },
+    "VideoUnmaskSwap": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "4bc3157f2df0d1366fcd41b751a31fd2424df3edb0a884f6a61b5a73a5b8620d",
+        "val": "d7c3d5794be8e3a1588cf27bff58722bb9d8656d2321304666d622d214b4dc2d",
+        "ood_test": "ffbf9a1cfe2f4964d9089de43dee960480021b1d441c848df52345133cd5c595"
+      }
+    },
+    "VideoUnmask": {
+      "train_ood_seed_overlap": 0,
+      "validation_ood_seed_overlap": 0,
+      "metadata_sha256": {
+        "train": "e2b220cd931df41181863756a7dc27d71d77e2f9b879b7b72a1f80c4c3614c8c",
+        "val": "4718e73a541e1c271de6a59d358d1fd81078f76486eeaf44bce9d948fdff8fba",
+        "ood_test": "7e78fc020d3197fe97a08ef881fb38990fee39ac49f9862cbf26e1711f6dc98e"
+      }
+    }
+  }
+}

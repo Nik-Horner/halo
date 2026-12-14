@@ -335,7 +335,7 @@ finetune:
   generated_with: []
   eval_command: python -B competition/myna/score.py --model "${MODEL:-Nik6/myna-1}" ${SEED:+--seed "$SEED"}
   eval_data: https://huggingface.co/datasets/Nik6/myna-1-data/resolve/849222aef80a47ab1b7414c46fffdbaa272c427c/evaluation.jsonl
-  post: https://x.com/topcrewai/status/2132358934480695400
+  post: https://x.com/topcrewai/status/2132359483405881804
 partner:
   used: Modal H100 for two-stage training and matched verification. Modal L4s for earlier simulation.
   url: https://huggingface.co/spaces/Nik6/myna-1
@@ -393,7 +393,7 @@ agents:
   model: GPT-6
 notes: Branch codex/myna-1-ft-hf. The inline command is score.py verbatim for use on unmodified Halo. The supplied parent is the start of the
   two-stage continuation. See configs/refine.yaml for stage two. RoboMME and LIBERO concern earlier adapters. The X post links the writeup and
-  shows the local simulation result with an earlier RoboMME replay. Codex session logs are omitted because the sessions contain private account information
+  compares earlier RoboMME results and logged episode times. Codex session logs are omitted because the sessions contain private account information
   and unrelated work that cannot be shared in a complete public export. We are not entering awards that evaluate agent trajectories.
 limitations: Known position convention, shared primitives, synthetic symbolic test. A direct rule solves all pairs. Rewording cuts performance.
   No physical robot or external rank.

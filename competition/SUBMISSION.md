@@ -26,7 +26,7 @@ Untuned Qwen passed 0/120 paired layouts. Myna 1 passed 103/120, completing 210/
 python -B competition/myna/score.py
 ```
 
-The manifest embeds the same script for clean base checkouts. One H100 took 59.362542902 s cold and 48.798212528 s warm. [Writeup](https://huggingface.co/spaces/Nik6/myna-1) · [X](https://x.com/topcrewai/status/2132358934480695400)
+The manifest embeds the same script for clean base checkouts. One H100 took 59.362542902 s cold and 48.798212528 s warm. [Writeup](https://huggingface.co/spaces/Nik6/myna-1) · [X](https://x.com/topcrewai/status/2132359483405881804)
 
 ## What it builds on
 

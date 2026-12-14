@@ -36,6 +36,8 @@ The manifest embeds the same script for clean base checkouts. One H100 took 59.3
 
 The position convention is known and a direct rule solves every pair. Performance falls with rewording. The RoboMME and LIBERO comparisons use separate historical checkpoints.
 
+Codex assisted with the work. We omitted session logs because they contain private account information and unrelated work. We are not entering awards that evaluate agent trajectories.
+
 ## Acknowledgment
 
 - Rules read and accepted by: @Nik-Horner, 2026-12-02

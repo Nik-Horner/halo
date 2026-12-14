@@ -393,7 +393,8 @@ agents:
   model: GPT-6
 notes: Branch codex/myna-1-ft-hf. The inline command is score.py verbatim for use on unmodified Halo. The supplied parent is the start of the
   two-stage continuation. See configs/refine.yaml for stage two. RoboMME and LIBERO concern earlier adapters. The X post links the writeup and
-  covers the earlier RoboMME study. No agent trajectories submitted.
+  covers the earlier RoboMME study. Codex session logs are omitted because the sessions contain private account information
+  and unrelated work that cannot be shared in a complete public export. We are not entering awards that evaluate agent trajectories.
 limitations: Known position convention, shared primitives, synthetic symbolic test. A direct rule solves all pairs. Rewording cuts performance.
   No physical robot or external rank.
 extra:
